@@ -1,8 +1,12 @@
 # Fraud investigation agent on TigerGraph
 
-An agent that takes a fraud alert (risk score, customer report or analyst request), investigates it on a TigerGraph knowledge graph through TigerGraph MCP, decides what kind of fraud it is and how far it goes, asks for more evidence when it is unsure, recommends policy-valid next actions with the right approval route, writes a SAR when policy requires one, and stores the case back in the graph as memory.
+How do you spot a fraud ring when the first alert is a $74.96 purchase? In one benchmark case, the agent followed a shared device profile across **19 cards in 30 days** and found four earlier cases of confirmed fraud.
 
-Built for the TigerGraph × Hacker House Goa 2026 fraud task. Output for the 20 benchmark cases is in [`cases/`](cases/); the step-by-step trace of each investigation is in [`traces/`](traces/).
+[Follow the investigation](traces/HHG-014.json) · [Read the decision](cases/HHG-014.json) · [Run locally](#run-it)
+
+Built for the TigerGraph × Hacker House Goa 2026 fraud challenge. The agent queries TigerGraph through MCP, scores the evidence and applies policy rules to recommend actions. The LLM explains the findings and drafts the report. If the evidence is weak, the agent can request more information before deciding.
+
+The repository includes [results](cases/) and [step-by-step traces](traces/) for all 20 benchmark cases. Customer replies are simulated.
 
 ## How it works
 
